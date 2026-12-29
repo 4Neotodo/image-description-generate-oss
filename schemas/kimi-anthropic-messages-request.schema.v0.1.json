@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:kimi-anthropic-messages-request:v0.1",
+  "title": "IMG1R1 Kimi Coding Plan Anthropic Messages request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "max_tokens", "system", "messages", "stream"],
+  "properties": {
+    "model": {"type": "string", "minLength": 1},
+    "max_tokens": {"type": "integer", "minimum": 1},
+    "system": {"type": "string", "minLength": 1},
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"const": "user"},
+          "content": {"type": "array", "minItems": 2, "items": {"type": "object"}}
+        }
+      }
+    },
+    "stream": {"const": false},
+    "thinking": {"type": "object"}
+  }
+}

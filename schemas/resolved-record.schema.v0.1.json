@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:resolved-record:v0.1",
+  "title": "IMG1R1 approved local resolved record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "asset_id",
+    "original_filename",
+    "aliases",
+    "new_filename",
+    "title",
+    "caption",
+    "caption_en",
+    "landmark",
+    "labels",
+    "place_full",
+    "ok?",
+    "status",
+    "error_msg",
+    "route",
+    "confidence",
+    "confidence_raw",
+    "visual_evidence",
+    "competing_candidates",
+    "abstain",
+    "run_id",
+    "mode",
+    "prompt_version",
+    "model_landmark_state",
+    "model_landmark",
+    "model_confidence",
+    "model_confidence_raw",
+    "model_abstain",
+    "model_competing_candidates",
+    "review_approved",
+    "landmark_decision",
+    "resolved_landmark",
+    "field_sources",
+    "review_notes",
+    "review_file_name",
+    "review_file_sha256",
+    "review_imported_at",
+    "request_identity",
+    "response_evidence"
+  ],
+  "properties": {
+    "contract_version": {"const": "photosite-p1-contract-v0.1"},
+    "asset_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "original_filename": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "new_filename": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1, "maxLength": 30},
+    "caption": {"type": "string", "minLength": 1, "maxLength": 600},
+    "caption_en": {"type": "string", "minLength": 1, "maxLength": 600},
+    "landmark": {"type": "string"},
+    "labels": {"type": "string"},
+    "place_full": {"type": "string"},
+    "ok?": {"const": "TRUE"},
+    "status": {"const": "RESOLVED"},
+    "error_msg": {"const": ""},
+    "route": {"enum": ["identified", "uncertain", "none"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "confidence_raw": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "visual_evidence": {"type": "array", "items": {"type": "string"}},
+    "competing_candidates": {"type": "array", "items": {"type": "string"}},
+    "abstain": {"type": "boolean"},
+    "run_id": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["single_call", "two_stage"]},
+    "prompt_version": {"type": "string", "minLength": 1},
+    "model_landmark_state": {"enum": ["identified", "uncertain", "none"]},
+    "model_landmark": {"type": "string"},
+    "model_confidence": {"enum": ["high", "medium", "low"]},
+    "model_confidence_raw": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "model_abstain": {"type": "boolean"},
+    "model_competing_candidates": {"type": "array", "items": {"type": "string"}},
+    "review_approved": {"const": true},
+    "landmark_decision": {"enum": ["accept", "replace", "remove", "not_applicable"]},
+    "resolved_landmark": {"type": "string"},
+    "field_sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "caption", "caption_en", "resolved_landmark"],
+      "properties": {
+        "title": {"enum": ["model", "human"]},
+        "caption": {"enum": ["model", "human"]},
+        "caption_en": {"enum": ["model", "human"]},
+        "resolved_landmark": {
+          "enum": ["human", "human_accept_model", "human_decision"]
+        }
+      }
+    },
+    "review_notes": {"type": "string"},
+    "review_file_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\:]+$"
+    },
+    "review_file_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "review_imported_at": {"type": "string", "minLength": 1},
+    "request_identity": {
+      "type": "object",
+      "required": ["identity_version", "request_identity_sha256"],
+      "properties": {
+        "identity_version": {
+          "enum": [
+            "imgdesc-request-identity-v0.1",
+            "imgdesc-request-identity-v0.2",
+            "imgdesc-request-identity-v0.3"
+          ]
+        },
+        "request_identity_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "response_evidence": {
+      "type": "object",
+      "required": ["evidence_version", "schema_validation_status"],
+      "properties": {
+        "evidence_version": {
+          "enum": ["imgdesc-response-evidence-v0.1", "imgdesc-response-evidence-v0.2"]
+        },
+        "schema_validation_status": {"const": "passed"}
+      }
+    }
+  }
+}

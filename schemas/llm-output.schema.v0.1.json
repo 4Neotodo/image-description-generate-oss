@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:llm-output:v0.1",
+  "title": "IMG1 GCV-free final LLM output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "landmark_state",
+    "confidence",
+    "confidence_raw",
+    "landmark",
+    "visual_evidence",
+    "competing_candidates",
+    "abstain",
+    "title",
+    "caption",
+    "caption_en"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "photosite-p1-contract-v0.1"
+    },
+    "landmark_state": {
+      "enum": [
+        "identified",
+        "uncertain",
+        "none"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "confidence_raw": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "landmark": {
+      "type": "string"
+    },
+    "visual_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "competing_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "abstain": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "caption_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    }
+  },
+  "anyOf": [
+    {
+      "description": "When landmark_state is none, landmark must be the empty string.",
+      "type": "object",
+      "properties": {
+        "landmark_state": {
+          "enum": [
+            "none"
+          ]
+        },
+        "landmark": {
+          "enum": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "landmark_state",
+        "landmark"
+      ]
+    },
+    {
+      "description": "Non-none states follow the ordinary landmark field contract.",
+      "type": "object",
+      "properties": {
+        "landmark_state": {
+          "enum": [
+            "identified",
+            "uncertain"
+          ]
+        }
+      },
+      "required": [
+        "landmark_state"
+      ]
+    }
+  ]
+}

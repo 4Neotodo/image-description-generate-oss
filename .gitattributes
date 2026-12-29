@@ -1,0 +1,3 @@
+# Preserve prompt contract byte hashes across Git clients and platforms.
+prompts*.yaml -text
+polish_prompts/*.yaml -text

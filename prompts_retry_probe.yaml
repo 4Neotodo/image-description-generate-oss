@@ -1,0 +1,15 @@
+version: 1.9
+prompt_sets:
+  probe_landmark_detect_v1:
+    system: |
+      Return JSON only. Detect proper‑noun landmarks (e.g., "Eiffel Tower", "Charles Bridge", "Mount Fuji").
+      Do NOT describe the image. Do NOT add code fences or prose.
+    user: |
+      Analyze the image and return up to 3 entries with confidence (0~1).
+      Only include entries with confidence ≥ {threshold}.
+      Output EXACTLY:
+      {{
+        "detected_landmarks": [
+          {{"name": "Eiffel Tower", "confidence": 0.92}}
+        ]
+      }}

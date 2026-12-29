@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:asset-manifest:v0.1",
+  "title": "IMG1 local SHA-256 asset manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "manifest_id", "root", "created_at", "assets"],
+  "properties": {
+    "version": {"const": "imgdesc-manifest-v0.1"},
+    "manifest_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "root": {"type": "string"},
+    "created_at": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "primary_path",
+          "aliases",
+          "byte_length",
+          "image_format",
+          "width",
+          "height",
+          "valid_image",
+          "inventory_error"
+        ],
+        "properties": {
+          "asset_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "primary_path": {"type": "string", "minLength": 1},
+          "aliases": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "byte_length": {"type": "integer", "minimum": 0},
+          "image_format": {"type": "string"},
+          "width": {"type": ["integer", "null"], "minimum": 1},
+          "height": {"type": ["integer", "null"], "minimum": 1},
+          "valid_image": {"type": "boolean"},
+          "inventory_error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

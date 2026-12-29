@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imgdesc-evaluation-plan-v0.1",
+  "title": "IMG1R2 versioned evaluation plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_version",
+    "task_id",
+    "source_commit",
+    "created_at",
+    "expires_at",
+    "provider",
+    "protocol",
+    "model_id",
+    "mode",
+    "stage_plan",
+    "sample_manifest_path",
+    "sample_manifest_sha256",
+    "asset_id_allowlist",
+    "prompt_version",
+    "prompt_sha256_by_stage",
+    "response_schema_sha256_by_stage",
+    "request_schema_sha256",
+    "image_preparation_profile",
+    "base_url",
+    "resolved_endpoint",
+    "non_secret_header_identity",
+    "provider_factory_config_sha256",
+    "transport_identity",
+    "call_budget",
+    "retry_attempts",
+    "concurrency_profile",
+    "key_env_name",
+    "raw_evidence_dir",
+    "state_db_path",
+    "network_authorized",
+    "human_authorization_reference",
+    "stop_conditions"
+  ],
+  "properties": {
+    "plan_version": {"const": "imgdesc-evaluation-plan-v0.1"},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9._-]+$"},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "created_at": {"type": "string", "minLength": 20},
+    "expires_at": {"type": "string", "minLength": 20},
+    "provider": {"enum": ["gemini", "kimi_coding_plan"]},
+    "protocol": {"enum": ["google_generate_content", "anthropic_messages_compatible"]},
+    "model_id": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["single_call", "two_stage"]},
+    "stage_plan": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"enum": ["single", "probe", "gen"]}
+    },
+    "sample_manifest_path": {"type": "string", "minLength": 1},
+    "sample_manifest_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "asset_id_allowlist": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+    },
+    "prompt_version": {"type": "string", "minLength": 1},
+    "prompt_sha256_by_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "single": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "probe": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "gen": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "response_schema_sha256_by_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "single": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "probe": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "gen": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "request_schema_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "image_preparation_profile": {"type": "string", "minLength": 1},
+    "base_url": {"type": "string", "minLength": 1},
+    "resolved_endpoint": {"type": "string", "minLength": 1},
+    "non_secret_header_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header_names", "secret_header_names", "non_secret_values"],
+      "properties": {
+        "header_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "secret_header_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "non_secret_values": {"type": "object"}
+      }
+    },
+    "provider_factory_config_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "transport_identity": {"type": "object"},
+    "call_budget": {"type": "integer", "minimum": 0},
+    "retry_attempts": {"type": "integer", "minimum": 1},
+    "concurrency_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["global", "probe", "gen", "batch_size"],
+      "properties": {
+        "global": {"type": "integer", "minimum": 1},
+        "probe": {"type": "integer", "minimum": 1},
+        "gen": {"type": "integer", "minimum": 1},
+        "batch_size": {"type": "integer", "minimum": 1}
+      }
+    },
+    "key_env_name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+    "raw_evidence_dir": {"type": "string", "minLength": 1},
+    "state_db_path": {"type": "string", "minLength": 1},
+    "network_authorized": {"type": "boolean"},
+    "human_authorization_reference": {"type": "string"},
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:gemini-generate-content-request:v0.1",
+  "title": "IMG1R1 Gemini generateContent request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["systemInstruction", "contents", "generationConfig"],
+  "properties": {
+    "systemInstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parts"],
+      "properties": {
+        "parts": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+      }
+    },
+    "contents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "parts"],
+        "properties": {
+          "role": {"const": "user"},
+          "parts": {"type": "array", "minItems": 2, "items": {"type": "object"}}
+        }
+      }
+    },
+    "generationConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseMimeType", "responseJsonSchema", "maxOutputTokens"],
+      "properties": {
+        "responseMimeType": {"const": "application/json"},
+        "responseJsonSchema": {"type": "object"},
+        "maxOutputTokens": {"type": "integer", "minimum": 1},
+        "thinkingConfig": {"type": "object"}
+      }
+    }
+  }
+}

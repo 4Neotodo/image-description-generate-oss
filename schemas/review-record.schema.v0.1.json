@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:imgdesc:review-record:v0.1",
+  "title": "IMG1R1 local review record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "review_approved",
+    "overrides",
+    "notes",
+    "landmark_decision",
+    "resolved_landmark",
+    "review_file_name",
+    "review_file_sha256",
+    "review_imported_at"
+  ],
+  "properties": {
+    "asset_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "review_approved": {"type": "boolean"},
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 30},
+        "caption": {"type": "string", "minLength": 1, "maxLength": 600},
+        "caption_en": {"type": "string", "minLength": 1, "maxLength": 600}
+      }
+    },
+    "notes": {"type": "string"},
+    "landmark_decision": {
+      "enum": ["", "accept", "replace", "remove", "not_applicable"]
+    },
+    "resolved_landmark": {"type": "string"},
+    "review_file_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\:]+$"
+    },
+    "review_file_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "review_imported_at": {"type": "string", "minLength": 1}
+  }
+}
